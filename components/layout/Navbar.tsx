@@ -13,7 +13,7 @@ const navigation = [
 
 export default function Navbar() {
   const whatsappLink =
-    "https://wa.me/919186277731?text=Hello%20LONE%20ENTERPRISES,%20I%20want%20to%20make%20an%20enquiry.";
+    "https://wa.me/919858353822?text=Hello%20LONE%20ENTERPRISES,%20I%20want%20to%20make%20an%20enquiry.";
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">

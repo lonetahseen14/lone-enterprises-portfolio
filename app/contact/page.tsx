@@ -41,7 +41,7 @@ const contactDetails = [
     icon: Mail,
     title: "Email",
     value: "loneenterpriseskup1@gmail.com",
-  },
+  },          
   {
     icon: MapPin,
     title: "Office Location",
