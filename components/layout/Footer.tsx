@@ -50,7 +50,7 @@ export default function Footer() {
 
           <p className="text-sm leading-7 text-slate-300">
             <p>Address: Awoora Kupwara 193222, Jammu & Kashmir, India</p>
-            <p>Phone: +91 91862 77731</p>
+            <p>Phone: +91 9858353822</p>
             <p>Email: loneenterpriseskup1@gmail.com</p>
           </p>
         </div>

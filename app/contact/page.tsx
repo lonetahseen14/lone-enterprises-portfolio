@@ -35,7 +35,7 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Phone",
-    value: "+91 9186277731",
+    value: "+91 9858353822",
   },
   {
     icon: Mail,
@@ -56,7 +56,7 @@ const contactDetails = [
 
 export default function ContactPage() {
   const whatsappLink =
-    "https://wa.me/919186277731?text=Hello%20LONE%20ENTERPRISES,%20I%20want%20to%20make%20an%20enquiry.";
+    "https://wa.me/919858353822?text=Hello%20LONE%20ENTERPRISES,%20I%20want%20to%20make%20an%20enquiry.";
 
   return (
     <>
