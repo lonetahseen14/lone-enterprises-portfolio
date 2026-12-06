@@ -1,10 +1,11 @@
+
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { supabase } from "@/lib/supabase";
 import {
   ArrowRight,
   Images,
@@ -14,70 +15,98 @@ import {
   HardHat,
   ChevronLeft,
   ChevronRight,
+  Loader2,
+  MapPin,
 } from "lucide-react";
 
-const projects = [
-  {
-    id: 1,
-    title: "Manshater Construction Project",
-    category: "Construction",
-    location: "Manshater",
-    description:
-      "Photographs documenting the construction progress and concrete structural work at the project site.",
-    cover: "/projects/manshater-01.png",
-    images: [
-      "/projects/manshater-01.png",
-      "/projects/manshater-02.png",
-    ],
-  },
-  {
-    id: 2,
-    title: "Sahi Pora Slab Project",
-    category: "Slab Work",
-    location: "Sahi Pora",
-    description:
-      "Site photographs showing slab reinforcement and construction activities.",
-    cover: "/projects/sahi-pora-slab.png",
-    images: ["/projects/sahi-pora-slab.png"],
-  },
-  {
-    id: 3,
-    title: "Building Construction Project",
-    category: "Building",
-    location: "Jammu & Kashmir",
-    description:
-      "A two-storey building construction project showcasing structural and exterior work.",
-    cover: "/projects/building-project-01.png",
-    images: ["/projects/building-project-01.png"],
-  },
-];
+type Project = {
+  id: string;
+  title: string;
+  description: string | null;
+  location: string | null;
+  category: string | null;
+  image_urls: string[] | null;
+  created_at: string;
+};
 
-const filters = ["All Projects", "Construction", "Slab Work", "Building"];
+const ALL_FILTER = "All Projects";
 
-export default function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState("All Projects");
+export default function ProjectsGallery() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [activeFilter, setActiveFilter] = useState(ALL_FILTER);
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
   const [activeImage, setActiveImage] = useState(0);
 
+  // Fetch projects from Supabase
+  useEffect(() => {
+    async function fetchProjects() {
+      setLoading(true);
+      setError("");
+
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("[PUBLIC PROJECT FETCH ERROR]", error);
+        setError("Projects could not be loaded right now. Please try again later.");
+      } else {
+        setProjects((data ?? []) as Project[]);
+      }
+
+      setLoading(false);
+    }
+
+    fetchProjects();
+  }, []);
+
+  // Generate filters from database categories
+  const categories = Array.from(
+    new Set(
+      projects
+        .map((project) => project.category?.trim())
+        .filter((category): category is string => Boolean(category))
+    )
+  ).sort();
+
+  const filters = [ALL_FILTER, ...categories];
+
+  // Filter projects
   const filteredProjects =
-    activeFilter === "All Projects"
+    activeFilter === ALL_FILTER
       ? projects
       : projects.filter((project) => project.category === activeFilter);
 
-  const openGallery = (images: string[], index = 0) => {
+  // Total photos
+  const totalPhotos = projects.reduce(
+    (total, project) => total + (project.image_urls?.length ?? 0),
+    0
+  );
+
+  // Open image gallery
+  const openGallery = (images: string[]) => {
+    if (images.length === 0) return;
+
     setSelectedImages(images);
-    setActiveImage(index);
+    setActiveImage(0);
   };
 
+  // Close image gallery
   const closeGallery = () => {
     setSelectedImages([]);
     setActiveImage(0);
   };
 
+  // Next image
   const nextImage = () => {
     setActiveImage((current) => (current + 1) % selectedImages.length);
   };
 
+  // Previous image
   const previousImage = () => {
     setActiveImage(
       (current) =>
@@ -118,17 +147,19 @@ export default function ProjectsPage() {
                 <p className="text-3xl font-bold text-white">
                   {projects.length.toString().padStart(2, "0")}
                 </p>
+                <p className="mt-1 text-sm text-gray-400">Total Projects</p>
+              </div>
+
+              <div>
+                <p className="text-3xl font-bold text-white">
+                  {categories.length.toString().padStart(2, "0")}
+                </p>
                 <p className="mt-1 text-sm text-gray-400">Project Categories</p>
               </div>
 
               <div>
                 <p className="text-3xl font-bold text-white">
-                  {projects.reduce(
-                    (total, project) => total + project.images.length,
-                    0
-                  )
-                    .toString()
-                    .padStart(2, "0")}
+                  {totalPhotos.toString().padStart(2, "0")}
                 </p>
                 <p className="mt-1 text-sm text-gray-400">Project Photos</p>
               </div>
@@ -162,88 +193,159 @@ export default function ProjectsPage() {
             </div>
 
             {/* Filters */}
-            <div className="mb-12 flex flex-wrap gap-3">
-              {filters.map((filter) => (
+            {!loading && !error && projects.length > 0 && (
+              <div className="mb-12 flex flex-wrap gap-3">
+                {filters.map((filter) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setActiveFilter(filter)}
+                    className={`rounded-full px-5 py-3 text-sm font-semibold transition duration-300 ${
+                      activeFilter === filter
+                        ? "bg-[#142d4e] text-white shadow-lg"
+                        : "border border-gray-200 bg-white text-gray-600 hover:border-green-600 hover:text-green-700"
+                    }`}
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Loading */}
+            {loading && (
+              <div className="flex flex-col items-center justify-center py-24">
+                <Loader2
+                  size={38}
+                  className="animate-spin text-green-700"
+                />
+                <p className="mt-4 text-sm text-gray-500">
+                  Loading projects...
+                </p>
+              </div>
+            )}
+
+            {/* Error */}
+            {!loading && error && (
+              <div className="rounded-xl border border-red-200 bg-red-50 px-6 py-12 text-center">
+                <p className="font-semibold text-red-700">{error}</p>
                 <button
-                  key={filter}
-                  onClick={() => setActiveFilter(filter)}
-                  className={`rounded-full px-5 py-3 text-sm font-semibold transition duration-300 ${
-                    activeFilter === filter
-                      ? "bg-[#142d4e] text-white shadow-lg"
-                      : "border border-gray-200 bg-white text-gray-600 hover:border-green-600 hover:text-green-700"
-                  }`}
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="mt-5 rounded-lg bg-[#142d4e] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1d4772]"
                 >
-                  {filter}
+                  Try Again
                 </button>
-              ))}
-            </div>
+              </div>
+            )}
+
+            {/* Empty database */}
+            {!loading && !error && projects.length === 0 && (
+              <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-6 py-20 text-center">
+                <Images
+                  size={42}
+                  className="mx-auto mb-4 text-gray-400"
+                />
+                <h3 className="text-xl font-bold text-[#142d4e]">
+                  Projects Coming Soon
+                </h3>
+                <p className="mt-3 text-gray-500">
+                  Our project photographs will be available here soon.
+                </p>
+              </div>
+            )}
 
             {/* Project Cards */}
-            <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-3">
-              {filteredProjects.map((project) => (
-                <article
-                  key={project.id}
-                  className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
-                >
-                  {/* Cover */}
-                  <button
-                    type="button"
-                    onClick={() => openGallery(project.images)}
-                    className="relative block w-full overflow-hidden bg-gray-100 text-left"
-                    aria-label={`Open ${project.title} gallery`}
-                  >
-                    <div className="relative aspect-[4/3]">
-                      <Image
-                        src={project.cover}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover transition duration-700 group-hover:scale-110"
-                      />
-                    </div>
+            {!loading && !error && filteredProjects.length > 0 && (
+              <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-3">
+                {filteredProjects.map((project) => {
+                  const images = project.image_urls ?? [];
+                  const cover = images[0];
 
-                    <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/70 via-transparent to-transparent p-5">
-                      <span className="rounded-full bg-green-600 px-4 py-2 text-xs font-bold text-white">
-                        {project.category}
-                      </span>
-
-                      <span className="flex items-center gap-2 rounded-full bg-black/50 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm">
-                        <Images size={15} />
-                        {project.images.length} Photos
-                      </span>
-                    </div>
-                  </button>
-
-                  {/* Details */}
-                  <div className="p-7">
-                    <div className="mb-4 flex items-center gap-2 text-sm text-gray-400">
-                      <Building2 size={16} className="text-green-700" />
-                      {project.location}
-                    </div>
-
-                    <h3 className="mb-3 text-xl font-bold text-[#142d4e] transition group-hover:text-green-700">
-                      {project.title}
-                    </h3>
-
-                    <p className="mb-7 text-sm leading-7 text-gray-500">
-                      {project.description}
-                    </p>
-
-                    <button
-                      type="button"
-                      onClick={() => openGallery(project.images)}
-                      className="flex w-full items-center justify-between border-t border-gray-100 pt-5 text-sm font-bold text-[#142d4e] transition hover:text-green-700"
+                  return (
+                    <article
+                      key={project.id}
+                      className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
                     >
-                      Explore Gallery
-                      <ArrowRight
-                        size={19}
-                        className="transition group-hover:translate-x-1"
-                      />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
+                      {/* Cover */}
+                      <button
+                        type="button"
+                        onClick={() => openGallery(images)}
+                        disabled={images.length === 0}
+                        className="relative block w-full overflow-hidden bg-gray-100 text-left disabled:cursor-default"
+                        aria-label={`Open ${project.title} gallery`}
+                      >
+                        <div className="relative aspect-[4/3]">
+                          {cover ? (
+                            <img
+                              src={cover}
+                              alt={project.title}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                            />
+                          ) : (
+                            <div className="flex h-full items-center justify-center text-gray-400">
+                              <Images size={40} />
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/70 via-transparent to-transparent p-5">
+                          <span className="rounded-full bg-green-600 px-4 py-2 text-xs font-bold text-white">
+                            {project.category || "Project"}
+                          </span>
+
+                          <span className="flex items-center gap-2 rounded-full bg-black/50 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm">
+                            <Images size={15} />
+                            {images.length} Photos
+                          </span>
+                        </div>
+                      </button>
+
+                      {/* Details */}
+                      <div className="p-7">
+                        {project.location && (
+                          <div className="mb-4 flex items-center gap-2 text-sm text-gray-400">
+                            <MapPin size={16} className="text-green-700" />
+                            {project.location}
+                          </div>
+                        )}
+
+                        <h3 className="mb-3 text-xl font-bold text-[#142d4e] transition group-hover:text-green-700">
+                          {project.title}
+                        </h3>
+
+                        <p className="mb-7 text-sm leading-7 text-gray-500">
+                          {project.description || "Explore this project by LONE ENTERPRISES."}
+                        </p>
+
+                        <button
+                          type="button"
+                          disabled={images.length === 0}
+                          onClick={() => openGallery(images)}
+                          className="flex w-full items-center justify-between border-t border-gray-100 pt-5 text-sm font-bold text-[#142d4e] transition hover:text-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          Explore Gallery
+                          <ArrowRight
+                            size={19}
+                            className="transition group-hover:translate-x-1"
+                          />
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {!loading &&
+              !error &&
+              projects.length > 0 &&
+              filteredProjects.length === 0 && (
+                <div className="py-16 text-center text-gray-500">
+                  No projects found in this category.
+                </div>
+              )}
           </div>
         </section>
 
@@ -363,12 +465,10 @@ export default function ProjectsPage() {
             className="relative h-[78vh] w-full max-w-6xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <Image
+            <img
               src={selectedImages[activeImage]}
               alt={`Project photograph ${activeImage + 1}`}
-              fill
-              sizes="100vw"
-              className="object-contain"
+              className="h-full w-full object-contain"
             />
           </div>
 

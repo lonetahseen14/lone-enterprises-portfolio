@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -42,17 +43,25 @@ export default function Footer() {
             <Link href="/projects" className="hover:text-green-400">Projects</Link>
             <Link href="/team" className="hover:text-green-400">Our Team</Link>
             <Link href="/contact" className="hover:text-green-400">Contact</Link>
+
+            {/* Admin Login - Added */}
+            <Link
+              href="/admin/login"
+              className="mt-2 font-semibold text-green-400 transition hover:text-green-300"
+            >
+              Admin Login →
+            </Link>
           </div>
         </div>
 
         <div>
           <h3 className="mb-6 text-lg font-bold">Contact Information</h3>
 
-          <p className="text-sm leading-7 text-slate-300">
+          <div className="text-sm leading-7 text-slate-300">
             <p>Address: Awoora Kupwara 193222, Jammu & Kashmir, India</p>
-            <p>Phone: +91 9858353822</p>
+            <p>Phone: +91 98583 53822 / +91 91862 77731</p>
             <p>Email: loneenterpriseskup1@gmail.com</p>
-          </p>
+          </div>
         </div>
 
       </div>

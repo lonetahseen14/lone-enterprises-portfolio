@@ -7,7 +7,7 @@ export default function LocalBusinessSchema() {
 
     url: "https://loneenterpriseskup.netlify.app",
 
-    telephone: "+919858353822",
+    telephone: ["+91 98583 53822", "+91 91862 77731"],
 
     email: "loneenterpriseskup1@gmail.com",
 

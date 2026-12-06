@@ -4,11 +4,13 @@ import Link from "next/link";
 const leaders = [
   {
     name: "M/s Tariq Ahmad Lone",
+    phone: "+91 9622427928",
     role: "Owner / Founder",
     image: "/team/owner.jpg",
   },
   {
     name: "M/s Reyaz Ahmad Lone",
+    phone: "+91 98583 53822",
     role: "Site Incharge",
     image: "/team/site-incharge.jpg",
   },

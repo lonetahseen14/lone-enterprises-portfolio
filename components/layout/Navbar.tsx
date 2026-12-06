@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
@@ -51,6 +52,14 @@ export default function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {/* Admin Login - Added */}
+          <Link
+            href="/admin/login"
+            className="hidden rounded-md border border-[#142d4e] px-3 py-3 text-sm font-semibold text-[#142d4e] transition hover:bg-[#142d4e] hover:text-white sm:inline-flex"
+          >
+            Admin Login
+          </Link>
+
           <a
             href={whatsappLink}
             target="_blank"
