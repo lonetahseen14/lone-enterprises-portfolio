@@ -46,19 +46,24 @@ export default function ProjectsGallery() {
       setLoading(true);
       setError("");
 
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .order("created_at", { ascending: false });
+      try {
+        const { data, error } = await supabase
+          .from("projects")
+          .select("*")
+          .order("created_at", { ascending: false });
 
-      if (error) {
-        console.error("[PUBLIC PROJECT FETCH ERROR]", error);
-        setError("Projects could not be loaded right now. Please try again later.");
-      } else {
+        if (error) throw error;
         setProjects((data ?? []) as Project[]);
+      } catch (fetchError) {
+        console.error("[PUBLIC PROJECT FETCH ERROR]", fetchError);
+        setError(
+          fetchError instanceof Error && fetchError.message.includes("Supabase is not configured")
+            ? "Projects are unavailable because the site database is not configured yet."
+            : "Projects could not be loaded right now. Please try again later."
+        );
+      } finally {
+        setLoading(false);
       }
-
-      setLoading(false);
     }
 
     fetchProjects();

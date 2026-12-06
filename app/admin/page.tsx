@@ -33,31 +33,39 @@ export default function AdminDashboard() {
     let active = true;
 
     async function loadDashboard() {
-      const { data: { user }, error } =
-        await supabase.auth.getUser();
+      try {
+        const { data: { user }, error } =
+          await supabase.auth.getUser();
 
-      if (error || !user) {
-        router.replace("/admin/login");
-        return;
+        if (error || !user) {
+          router.replace("/admin/login");
+          return;
+        }
+
+        const adminUid = process.env.NEXT_PUBLIC_ADMIN_UID;
+
+        if (!adminUid || user.id !== adminUid) {
+          await supabase.auth.signOut();
+          router.replace("/admin/login");
+          return;
+        }
+
+        const { count, error: countError } = await supabase
+          .from("projects")
+          .select("*", { count: "exact", head: true });
+
+        if (!active) return;
+
+        setEmail(user.email ?? "");
+        setProjectCount(countError ? 0 : count ?? 0);
+        setLoading(false);
+      } catch (loadError) {
+        if (!active) return;
+        setLogoutError(
+          loadError instanceof Error ? loadError.message : "Could not load the admin dashboard."
+        );
+        setLoading(false);
       }
-
-      const adminUid = process.env.NEXT_PUBLIC_ADMIN_UID;
-
-      if (!adminUid || user.id !== adminUid) {
-        await supabase.auth.signOut();
-        router.replace("/admin/login");
-        return;
-      }
-
-      const { count, error: countError } = await supabase
-        .from("projects")
-        .select("*", { count: "exact", head: true });
-
-      if (!active) return;
-
-      setEmail(user.email ?? "");
-      setProjectCount(countError ? 0 : count ?? 0);
-      setLoading(false);
     }
 
     loadDashboard();
@@ -89,6 +97,16 @@ export default function AdminDashboard() {
     return (
       <main className="min-h-screen flex items-center justify-center bg-[#f3f6f9] text-[#142d4e]">
         Loading dashboard...
+      </main>
+    );
+  }
+
+  if (logoutError) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[#f3f6f9] px-4 text-[#142d4e]">
+        <p className="max-w-xl rounded-lg border border-amber-200 bg-white p-6 text-center text-sm text-amber-800">
+          {logoutError}
+        </p>
       </main>
     );
   }

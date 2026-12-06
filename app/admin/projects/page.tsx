@@ -121,22 +121,31 @@
 
     useEffect(() => {
       async function initialize() {
-        const { data, error } = await supabase.auth.getUser();
+        try {
+          const { data, error } = await supabase.auth.getUser();
 
-        if (error || !data.user) {
-          router.replace("/admin/login");
-          return;
+          if (error || !data.user) {
+            router.replace("/admin/login");
+            return;
+          }
+
+          const adminUid = process.env.NEXT_PUBLIC_ADMIN_UID;
+
+          if (!adminUid || data.user.id !== adminUid) {
+            await supabase.auth.signOut();
+            router.replace("/admin/login");
+            return;
+          }
+
+          await fetchProjects();
+        } catch (initializationError) {
+          setError(
+            initializationError instanceof Error
+              ? initializationError.message
+              : "Could not initialize project management."
+          );
+          setLoading(false);
         }
-
-        const adminUid = process.env.NEXT_PUBLIC_ADMIN_UID;
-
-        if (!adminUid || data.user.id !== adminUid) {
-          await supabase.auth.signOut();
-          router.replace("/admin/login");
-          return;
-        }
-
-        await fetchProjects();
       }
 
       initialize();
