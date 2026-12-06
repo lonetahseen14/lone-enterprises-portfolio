@@ -2,10 +2,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -76,6 +77,14 @@ export default function AdminLoginPage() {
             CONTRACTOR & SUPPLIER
           </p>
         </div>
+
+        <Link
+          href="/"
+          className="mb-4 inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-[#142d4e] transition hover:bg-white hover:text-[#23834b]"
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+          Back to website
+        </Link>
 
         <form
           onSubmit={handleLogin}
