@@ -39,6 +39,7 @@ export default function ProjectsGallery() {
   const [activeFilter, setActiveFilter] = useState(ALL_FILTER);
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
   const [activeImage, setActiveImage] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Fetch projects from Supabase
   useEffect(() => {
@@ -320,9 +321,18 @@ export default function ProjectsGallery() {
                           {project.title}
                         </h3>
 
-                        <p className="mb-7 text-sm leading-7 text-gray-500">
-                          {project.description || "Explore this project by LONE ENTERPRISES."}
+                        <p className="mb-4 line-clamp-3 text-sm leading-7 text-gray-500">
+                          {project.description || "No description available for this project."}
                         </p>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-green-700 transition hover:text-[#142d4e]"
+                        >
+                          Read Full Description
+                          <ArrowRight size={16} />
+                        </button>
 
                         <button
                           type="button"
@@ -422,6 +432,84 @@ export default function ProjectsGallery() {
           </Link>
         </section>
       </main>
+
+      {/* Full Project Description Modal */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-[250] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-description-title"
+            className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-7 shadow-2xl md:p-10"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              className="absolute right-5 top-5 rounded-full bg-gray-100 p-2 text-gray-600 transition hover:bg-gray-200 hover:text-[#142d4e]"
+              aria-label="Close description"
+            >
+              <X size={22} />
+            </button>
+
+            {/* Heading */}
+            <p className="mb-3 text-xs font-bold uppercase tracking-[3px] text-green-700">
+              Project Details
+            </p>
+
+            <h2
+              id="project-description-title"
+              className="mb-5 pr-8 text-2xl font-extrabold leading-tight text-[#142d4e] md:text-3xl"
+            >
+              {selectedProject.title}
+            </h2>
+
+            {/* Category and Location */}
+            <div className="mb-7 flex flex-wrap gap-3">
+              {selectedProject.category && (
+                <span className="rounded-full bg-green-50 px-4 py-2 text-xs font-bold text-green-700">
+                  {selectedProject.category}
+                </span>
+              )}
+
+              {selectedProject.location && (
+                <span className="flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-xs font-semibold text-gray-600">
+                  <MapPin size={14} />
+                  {selectedProject.location}
+                </span>
+              )}
+            </div>
+
+            {/* Divider */}
+            <div className="mb-7 h-px bg-gray-200" />
+
+            {/* Complete Description */}
+            <h3 className="mb-4 text-lg font-bold text-[#142d4e]">
+              About This Project
+            </h3>
+
+            <p className="whitespace-pre-wrap text-sm leading-8 text-gray-600 md:text-base">
+              {selectedProject.description?.trim() ||
+                "No description has been added for this project yet."}
+            </p>
+
+            {/* Footer */}
+            <div className="mt-9 border-t border-gray-100 pt-6">
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                className="w-full rounded-lg bg-[#142d4e] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#1d4772]"
+              >
+                Close Description
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Fullscreen Image Viewer */}
       {selectedImages.length > 0 && (
