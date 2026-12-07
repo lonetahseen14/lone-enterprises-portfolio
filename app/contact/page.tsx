@@ -35,12 +35,12 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Phone",
-    value: "+91 9858353822",
+    value: "+91 9858353822 / +91 9622427928",
   },
   {
     icon: Mail,
     title: "Email",
-    value: "loneenterpriseskup1@gmail.com",
+    value: "loneenterpriseskup@gmail.com",
   },          
   {
     icon: MapPin,

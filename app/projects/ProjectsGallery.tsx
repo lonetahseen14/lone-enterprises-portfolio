@@ -443,7 +443,7 @@ export default function ProjectsGallery() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-description-title"
-            className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-7 shadow-2xl md:p-10"
+            className="relative max-h-[85vh] w-full max-w-2xl min-w-0 overflow-y-auto overflow-x-hidden rounded-2xl bg-white p-7 shadow-2xl md:p-10"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Close Button */}
@@ -492,7 +492,7 @@ export default function ProjectsGallery() {
               About This Project
             </h3>
 
-            <p className="whitespace-pre-wrap text-sm leading-8 text-gray-600 md:text-base">
+            <p className="w-full min-w-0 max-w-full whitespace-pre-wrap break-words text-sm leading-8 text-gray-600 [overflow-wrap:anywhere] md:text-base">
               {selectedProject.description?.trim() ||
                 "No description has been added for this project yet."}
             </p>
