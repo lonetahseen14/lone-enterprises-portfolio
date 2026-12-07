@@ -8,6 +8,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import {
   FolderKanban,
+  Handshake,
   ImagePlus,
   LogOut,
   Plus,
@@ -172,71 +173,64 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        {/* Statistics */}
+        {/* Dashboard cards */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1d4772]">
+                <FolderKanban size={25} />
+              </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1d4772]">
-              <FolderKanban size={25} />
+              <p className="text-sm font-medium text-slate-500">Total Projects</p>
+
+              <h3 className="mt-2 text-3xl font-bold text-[#142d4e]">
+                {projectCount}
+              </h3>
             </div>
 
-            <p className="text-sm font-medium text-slate-500">
-              Total Projects
-            </p>
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-green-50 text-[#23834b]">
+                <ImagePlus size={25} />
+              </div>
 
-            <h3 className="mt-2 text-3xl font-bold text-[#142d4e]">
-              {projectCount}
-            </h3>
+              <p className="text-sm font-medium text-slate-500">
+                Project Management
+              </p>
+
+              <h3 className="mt-2 text-xl font-bold text-[#142d4e]">
+                Manage Gallery
+              </h3>
+
+              <p className="mt-2 text-sm text-slate-500">
+                Upload and organize project photographs.
+              </p>
+            </div>
+
+            <Link
+              href="/"
+              target="_blank"
+              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[#23834b]"
+            >
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1d4772]">
+                <Globe size={25} />
+              </div>
+
+              <p className="text-sm font-medium text-slate-500">
+                Public Website
+              </p>
+
+              <h3 className="mt-2 text-xl font-bold text-[#142d4e]">
+                View Website
+              </h3>
+
+              <p className="mt-2 text-sm text-slate-500">
+                Open the live business website.
+              </p>
+            </Link>
           </div>
-
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-green-50 text-[#23834b]">
-              <ImagePlus size={25} />
-            </div>
-
-            <p className="text-sm font-medium text-slate-500">
-              Project Management
-            </p>
-
-            <h3 className="mt-2 text-xl font-bold text-[#142d4e]">
-              Manage Gallery
-            </h3>
-
-            <p className="mt-2 text-sm text-slate-500">
-              Upload and organize project photographs.
-            </p>
-          </div>
-
-          <Link
-            href="/"
-            target="_blank"
-            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[#23834b]"
-          >
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1d4772]">
-              <Globe size={25} />
-            </div>
-
-            <p className="text-sm font-medium text-slate-500">
-              Public Website
-            </p>
-
-            <h3 className="mt-2 text-xl font-bold text-[#142d4e]">
-              View Website
-            </h3>
-
-            <p className="mt-2 text-sm text-slate-500">
-              Open the live business website.
-            </p>
-          </Link>
-        </div>
 
         {/* Quick Actions */}
         <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-
-          <h3 className="text-xl font-bold text-[#142d4e]">
-            Quick Actions
-          </h3>
-
+          <h3 className="text-xl font-bold text-[#142d4e]">Quick Actions</h3>
           <p className="mt-2 text-sm text-slate-500">
             Manage your website content.
           </p>
@@ -256,6 +250,14 @@ export default function AdminDashboard() {
             >
               <FolderKanban size={18} />
               Manage Projects
+            </button>
+
+            <button
+              onClick={() => router.push("/admin/partners")}
+              className="flex items-center gap-2 rounded-md border border-[#142d4e] px-5 py-3 text-sm font-semibold text-[#142d4e] transition hover:bg-[#142d4e] hover:text-white"
+            >
+              <Handshake size={18} />
+              Manage Partners
             </button>
           </div>
         </div>

@@ -41,6 +41,7 @@ export default function Footer() {
             <Link href="/about" className="hover:text-green-400">About Us</Link>
             <Link href="/services" className="hover:text-green-400">Services</Link>
             <Link href="/projects" className="hover:text-green-400">Projects</Link>
+            <Link href="/partners" className="hover:text-green-400">Partners</Link>
             <Link href="/team" className="hover:text-green-400">Our Team</Link>
             <Link href="/contact" className="hover:text-green-400">Contact</Link>
 

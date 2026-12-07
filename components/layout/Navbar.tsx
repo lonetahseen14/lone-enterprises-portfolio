@@ -8,8 +8,8 @@ const navigation = [
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Projects", href: "/projects" },
+  { name: "Partners", href: "/partners" },
   { name: "Our Team", href: "/team" },
-  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {

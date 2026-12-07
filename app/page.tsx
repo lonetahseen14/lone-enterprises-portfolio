@@ -6,6 +6,7 @@ import AboutPreview from "@/components/sections/AboutPreview";
 import ServicesPreview from "@/components/sections/ServicesPreview";
 import LeadershipPreview from "@/components/sections/LeadershipPreview";
 import ProjectsPreview from "@/components/sections/ProjectsPreview";
+import PartnersPreview from "@/components/sections/PartnersPreview";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <ServicesPreview />
         <LeadershipPreview />
         <ProjectsPreview />
+        <PartnersPreview />
       </main>
 
       <Footer />

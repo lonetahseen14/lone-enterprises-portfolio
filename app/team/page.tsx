@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import PartnersPreview from "@/components/sections/PartnersPreview";
 import {
   Users,
   BriefcaseBusiness,
@@ -156,6 +157,8 @@ export default function TeamPage() {
             </p>
           </div>
         </section>
+
+        <PartnersPreview />
 
         {/* Contact CTA */}
         <section className="bg-[#f3f6f9] px-6 py-16 text-center">
