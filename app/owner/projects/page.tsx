@@ -50,10 +50,12 @@ export default function OwnerProjectsPage() {
   async function saveProject(projectId: string) {
     setBusy(projectId); setError(""); setNotice("");
     const draft = drafts[projectId];
-    const { error: saveError } = await supabase.from("projects").update({ ...draft, updated_at: new Date().toISOString() }).eq("id", projectId);
+    const updatedAt = new Date().toISOString();
+    const { data: savedProject, error: saveError } = await supabase.from("projects").update({ ...draft, updated_at: updatedAt }).eq("id", projectId).select("id").maybeSingle();
     if (saveError) setError(saveError.message);
+    else if (!savedProject) setError("No project was updated. Apply supabase/migrations/20261225010000_enable_owner_project_updates.sql in Supabase, then try again.");
     else {
-      setProjects((current) => current.map((item) => item.id === projectId ? { ...item, ...draft, updated_at: new Date().toISOString() } : item));
+      setProjects((current) => current.map((item) => item.id === projectId ? { ...item, ...draft, updated_at: updatedAt } : item));
       setNotice("Project status and progress saved.");
     }
     setBusy("");
