@@ -16,6 +16,9 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [forgotMode, setForgotMode] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
 
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,7 +41,9 @@ export default function AdminLoginPage() {
         throw new Error("This account is not authorized.");
       }
 
-      router.replace("/admin");
+      const requestedPath = new URLSearchParams(window.location.search).get("next");
+      const nextPath = requestedPath === "/owner" || requestedPath?.startsWith("/owner/") ? requestedPath : "/admin";
+      router.replace(nextPath);
     } catch (err) {
       setError(
         err instanceof Error
@@ -49,10 +54,29 @@ export default function AdminLoginPage() {
       setLoading(false);
     }
   }
+
+  async function handleForgotPassword() {
+    if (!email.trim()) {
+      setError("Enter your owner email address first.");
+      return;
+    }
+
+    setResetLoading(true);
+    setError("");
+
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/admin/reset-password`,
+    });
+
+    if (resetError) setError(resetError.message);
+    else setResetSent(true);
+    setResetLoading(false);
+  }
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
-    setYear(new Date().getFullYear());
+    const timer = window.setTimeout(() => setYear(new Date().getFullYear()), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
@@ -87,7 +111,14 @@ export default function AdminLoginPage() {
         </Link>
 
         <form
-          onSubmit={handleLogin}
+          onSubmit={(event) => {
+            if (forgotMode) {
+              event.preventDefault();
+              void handleForgotPassword();
+            } else {
+              void handleLogin(event);
+            }
+          }}
           className="rounded-xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9"
         >
           <div className="mb-7 text-center">
@@ -96,11 +127,11 @@ export default function AdminLoginPage() {
             </div>
 
             <h2 className="text-2xl font-bold text-[#142d4e]">
-              Admin Login
+              {forgotMode ? "Reset password" : "Owner Login"}
             </h2>
 
             <p className="mt-2 text-sm text-slate-500">
-              Sign in to manage your business website.
+              {forgotMode ? "We will email you a secure password reset link." : "Sign in to open your private business workspace."}
             </p>
           </div>
 
@@ -121,31 +152,15 @@ export default function AdminLoginPage() {
             />
           </div>
 
-          <label className="mb-2 block text-sm font-semibold text-slate-700">
-            Password
-          </label>
-
-          <div className="mb-5 flex items-center gap-3 rounded-md border border-slate-300 px-3 focus-within:border-[#23834b]">
-            <LockKeyhole size={18} className="text-slate-400" />
-
-            <input
-              type={showPassword ? "text" : "password"}
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
-              className="w-full bg-transparent py-3 text-sm text-slate-800 outline-none"
-            />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="text-slate-400 hover:text-[#142d4e]"
-              aria-label="Toggle password visibility"
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
+          {!forgotMode && <>
+            <label className="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+            <div className="mb-2 flex items-center gap-3 rounded-md border border-slate-300 px-3 focus-within:border-[#23834b]">
+              <LockKeyhole size={18} className="text-slate-400" />
+              <input type={showPassword ? "text" : "password"} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" className="w-full bg-transparent py-3 text-sm text-slate-800 outline-none" />
+              <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-[#142d4e]" aria-label="Toggle password visibility">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+            </div>
+            <div className="mb-5 text-right"><button type="button" onClick={() => { setForgotMode(true); setError(""); setResetSent(false); }} className="text-xs font-semibold text-green-700 hover:underline">Forgot password?</button></div>
+          </>}
 
           {error && (
             <p className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-600">
@@ -153,16 +168,15 @@ export default function AdminLoginPage() {
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-md bg-[#142d4e] py-3 font-semibold text-white transition hover:bg-[#23834b] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
+          {resetSent && <p role="status" className="mb-4 rounded-md bg-green-50 p-3 text-sm text-green-800">If this owner email is registered, a password reset link is on its way.</p>}
+
+          {forgotMode ? <>
+            <button type="button" onClick={handleForgotPassword} disabled={resetLoading || resetSent} className="w-full rounded-md bg-[#142d4e] py-3 font-semibold text-white transition hover:bg-[#23834b] disabled:cursor-not-allowed disabled:opacity-60">{resetLoading ? "Sending link..." : resetSent ? "Reset link sent" : "Send reset link"}</button>
+            <button type="button" onClick={() => { setForgotMode(false); setError(""); setResetSent(false); }} className="mt-3 w-full py-2 text-sm font-semibold text-green-700 hover:underline">Back to sign in</button>
+          </> : <button type="submit" disabled={loading} className="w-full rounded-md bg-[#142d4e] py-3 font-semibold text-white transition hover:bg-[#23834b] disabled:cursor-not-allowed disabled:opacity-60">{loading ? "Signing in..." : "Sign In"}</button>}
 
           <p className="mt-6 text-center text-xs text-slate-400">
-            Authorized personnel only.
+            Owner access only.
           </p>
         </form>
 

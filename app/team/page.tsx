@@ -37,7 +37,7 @@ const teamMembers = [
       "Responsible for the company's overall direction, business decisions and development.",
   },
   {
-    role: "Site Incharge",
+    role: "Co-Founder / Site Incharge",
     name: "M/s Reyaz Ahmad Lone",
     image: "/team/site-incharge.jpg",
     description:

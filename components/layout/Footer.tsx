@@ -48,7 +48,7 @@ export default function Footer() {
             {/* Admin Login - Added */}
             <Link
               href="/admin/login"
-              className="mt-2 font-semibold text-green-400 transition hover:text-green-300"
+              className="mt-2 text-slate-400 transition hover:text-slate-200"
             >
               Admin Login →
             </Link>

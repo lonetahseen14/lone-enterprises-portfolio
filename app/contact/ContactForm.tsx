@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
@@ -33,7 +34,27 @@ export default function ContactForm() {
       const result = await response.json();
 
       if (result.success) {
-        setStatus("Your enquiry has been submitted successfully!");
+        let inquirySaved = false;
+        try {
+          const { error: inquiryError } = await supabase.from("inquiries").insert({
+            name: String(data.name ?? "").trim(),
+            email: String(data.email ?? "").trim(),
+            phone: String(data.phone ?? "").trim(),
+            subject: String(data.subject ?? "").trim(),
+            message: String(data.message ?? "").trim(),
+          });
+
+          if (inquiryError) console.error("[INQUIRY DASHBOARD SAVE ERROR]", inquiryError.message);
+          else inquirySaved = true;
+        } catch (inquirySaveError) {
+          console.error("[INQUIRY DASHBOARD SAVE ERROR]", inquirySaveError);
+        }
+
+        if (!inquirySaved) {
+          setStatus("Your enquiry was emailed successfully. The owner inbox is not ready yet; please apply the owner app database migration.");
+        } else {
+          setStatus("Your enquiry has been submitted successfully!");
+        }
         form.reset();
       } else {
         setStatus("Submission failed. Please try again.");

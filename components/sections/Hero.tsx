@@ -10,7 +10,7 @@ export default function Hero() {
 
         <div className="text-white">
           <p className="mb-6 inline-block rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm tracking-wider text-green-300">
-            CONTRACTOR & SUPPLIER
+            Commercial Contracting & Supply
           </p>
 
           <h1 className="text-4xl font-bold leading-tight md:text-6xl">
@@ -29,9 +29,9 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href="/about"
-              className="rounded-md bg-green-600 px-7 py-4 font-semibold text-white transition hover:bg-green-700"
+              className="rounded-md bg-[#008733] px-7 py-4 font-semibold text-white transition hover:bg-green-700"
             >
-              Discover Our Company
+              Explore Our Services
             </Link>
 
             <Link

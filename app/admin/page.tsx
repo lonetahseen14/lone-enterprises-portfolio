@@ -237,6 +237,14 @@ export default function AdminDashboard() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <button
+              onClick={() => router.push("/owner")}
+              className="flex items-center gap-2 rounded-md bg-green-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-800"
+            >
+              <LayoutDashboard size={18} />
+              Open Owner App
+            </button>
+
+            <button
               onClick={() => router.push("/admin/projects")}
               className="flex items-center gap-2 rounded-md bg-[#142d4e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
             >

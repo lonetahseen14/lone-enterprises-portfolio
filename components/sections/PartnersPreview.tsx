@@ -63,12 +63,14 @@ export default function PartnersPreview() {
               materials and deliver dependable projects.
             </p>
           </div>
-          <Link
-            href="/partners"
-            className="inline-flex w-fit items-center gap-2 font-semibold text-[#142d4e] transition hover:text-green-700"
-          >
-            Meet our partners <ArrowRight size={18} />
-          </Link>
+          {partners.length > 0 && (
+            <Link
+              href="/partners"
+              className="inline-flex w-fit items-center gap-2 font-semibold text-[#142d4e] transition hover:text-green-700"
+            >
+              Become a partner <ArrowRight size={18} />
+            </Link>
+          )}
         </div>
 
         {partners.length > 0 ? (
@@ -117,7 +119,7 @@ export default function PartnersPreview() {
             <p className="mt-1 text-sm text-slate-600">
               {loadFailed
                 ? "Please check back soon."
-                : "Our trusted suppliers and business partners will be featured here."}
+                : "Check back soon to see our network of trusted collaboration partners."}
             </p>
           </div>
         )}

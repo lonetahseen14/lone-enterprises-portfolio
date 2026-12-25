@@ -17,7 +17,7 @@ const services = [
     icon: PackageCheck,
     title: "Supply Services",
     description:
-      "Supply solutions designed to meet client requirements and specifications.",
+      "Procurement and supply delivery tailored to your project specs and timelines.",
   },
   {
     icon: ClipboardList,
@@ -71,7 +71,7 @@ export default function ServicesPreview() {
                   href="/services"
                   className="mt-7 inline-flex items-center gap-2 font-semibold text-green-700 hover:text-[#142d4e]"
                 >
-                  Explore Service <ArrowRight size={17} />
+                  Explore contracting <ArrowRight size={17} />
                 </Link>
               </div>
             );

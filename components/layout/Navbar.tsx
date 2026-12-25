@@ -55,7 +55,7 @@ export default function Navbar() {
           {/* Admin Login - Added */}
           <Link
             href="/admin/login"
-            className="hidden rounded-md border border-[#142d4e] px-3 py-3 text-sm font-semibold text-[#142d4e] transition hover:bg-[#142d4e] hover:text-white sm:inline-flex"
+            className="hidden px-2 py-2 text-sm font-medium text-slate-600 transition hover:text-green-700 sm:inline-flex"
           >
             Admin Login
           </Link>
@@ -65,7 +65,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
-            className="flex items-center gap-2 rounded-md bg-green-600 px-3 py-3 text-sm font-semibold text-white transition hover:bg-green-700 sm:px-4"
+            className="flex items-center gap-2 rounded-md bg-[#008733] px-3 py-3 text-sm font-semibold text-white transition hover:bg-green-700 sm:px-4"
           >
             <MessageCircle size={19} />
             <span className="hidden sm:inline">WhatsApp</span>

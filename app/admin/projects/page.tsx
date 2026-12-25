@@ -494,7 +494,7 @@
             </Link>
 
             <Link
-              href="/admin"
+              href="/owner/projects"
               className="flex items-center gap-2 text-sm font-semibold text-[#142d4e] hover:text-[#23834b]"
             >
               <ArrowLeft size={17} />

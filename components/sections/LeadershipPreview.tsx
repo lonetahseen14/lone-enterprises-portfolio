@@ -11,7 +11,7 @@ const leaders = [
   {
     name: "M/s Reyaz Ahmad Lone",
     phone: "+91 98583 53822",
-    role: "Site Incharge",
+    role: "Co-Founder / Site Incharge",
     image: "/team/site-incharge.jpg",
   },
 ];
@@ -42,12 +42,12 @@ export default function LeadershipPreview() {
               key={leader.role}
               className="overflow-hidden rounded-xl border border-slate-200 bg-white text-center shadow-sm transition hover:-translate-y-2 hover:shadow-xl"
             >
-              <div className="relative h-72 bg-slate-100">
+              <div className="relative aspect-[4/5] bg-slate-100">
                 <Image
                   src={leader.image}
                   alt={leader.name}
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
 

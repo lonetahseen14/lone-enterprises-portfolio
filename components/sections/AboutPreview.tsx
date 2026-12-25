@@ -6,13 +6,12 @@ export default function AboutPreview() {
     <section className="bg-white py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
 
-        <div className="relative flex min-h-[380px] items-center justify-center rounded-2xl bg-slate-100 p-12">
+        <div className="relative min-h-[380px] overflow-hidden rounded-2xl bg-slate-100">
           <Image
             src="/logo.png"
-            alt="LONE ENTERPRISES"
-            width={260}
-            height={260}
-            className="object-contain"
+            alt="LONE ENTERPRISES logo"
+            fill
+            className="object-contain p-12"
           />
         </div>
 
@@ -28,15 +27,14 @@ export default function AboutPreview() {
           <div className="mt-6 h-1 w-20 rounded bg-green-600" />
 
           <p className="mt-7 leading-8 text-slate-600">
-            LONE ENTERPRISES is a contracting and supply business
-            focused on delivering dependable services and
-            professional solutions.
+            With years of industry experience, LONE ENTERPRISES delivers
+            end-to-end contracting and procurement solutions tailored to
+            commercial and infrastructure projects.
           </p>
 
           <p className="mt-4 leading-8 text-slate-600">
-            Our company portfolio highlights our background,
-            leadership, services, projects and commitment to
-            quality.
+            Delivering reliable contracting, supply, and project management
+            solutions across every phase of your build.
           </p>
 
           <Link

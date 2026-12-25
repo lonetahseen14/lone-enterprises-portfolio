@@ -1,22 +1,25 @@
 import Link from "next/link";
-import { ArrowRight, Building2 } from "lucide-react";
+import { ArrowRight, BadgeCheck, Clock3, Package } from "lucide-react";
 
 const projects = [
   {
     title: "Completed Projects",
     status: "Completed",
+    icon: BadgeCheck,
     description:
       "A showcase of successfully completed company projects.",
   },
   {
     title: "Ongoing Projects",
     status: "In Progress",
+    icon: Clock3,
     description:
       "Projects currently being executed by LONE ENTERPRISES.",
   },
   {
     title: "Supply Projects",
     status: "Supply",
+    icon: Package,
     description:
       "A record of supply assignments and delivered materials.",
   },
@@ -43,13 +46,15 @@ export default function ProjectsPreview() {
         </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-3">
-          {projects.map((project) => (
+          {projects.map((project) => {
+            const Icon = project.icon;
+            return (
             <div
               key={project.title}
               className="rounded-xl border border-slate-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl"
             >
               <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-green-50 text-green-700">
-                <Building2 size={28} />
+                <Icon size={28} />
               </div>
 
               <span className="mt-7 inline-block rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
@@ -71,7 +76,8 @@ export default function ProjectsPreview() {
                 View Projects <ArrowRight size={17} />
               </Link>
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
